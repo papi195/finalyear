@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZenBot | Mental Health Support</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="container py-5 h-100 d-flex justify-content-center align-items-center">
+        <div class="col-md-8 col-lg-6 col-xl-5">
+            <div class="card chat-card shadow-lg border-0">
+                <div class="card-header bg-white p-3 text-center border-bottom">
+                    <h5 class="fw-bold mb-1 text-primary">ZenBot <i class="fa-solid fa-leaf text-success"></i></h5>
+                    <small class="text-muted">Mental Health Awareness & Support</small>
+                </div>
+
+                <div class="card-body chat-window d-flex flex-column" id="chat-box">
+                    <div class="message bot-msg shadow-sm">
+                        Hello! I am ZenBot. I'm a safe, anonymous space. You can talk to me about how you feel, or ask
+                        for mental health facts.
+                    </div>
+                </div>
+
+                <div class="px-3 py-2 bg-light border-top d-flex gap-2 overflow-auto">
+                    <button class="btn btn-sm btn-outline-primary rounded-pill text-nowrap"
+                        onclick="quickAction('fact')">💡 Get a Fact</button>
+                    <button class="btn btn-sm btn-outline-success rounded-pill text-nowrap"
+                        onclick="quickAction('tip')">🧘 Self-Care Tip</button>
+                    <button class="btn btn-sm btn-outline-danger rounded-pill text-nowrap"
+                        onclick="quickAction('help')">🚨 Help Line</button>
+                </div>
+
+                <div class="card-footer bg-white p-3 border-0">
+                    <div class="input-group">
+                        <input type="text" id="userInput" class="form-control rounded-pill bg-light border-0 px-4"
+                            placeholder="Type how you feel...">
+                        <button onclick="askGemini()" class="btn btn-primary mt-2">Send to AI</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./javascript/script.js"></script>
+
+    <script>
+        function quickAction(type) {
+            alert('You clicked ' + type + '! We can add logic for this later.');
+        }
+    </script>
+</body>
+
+</html>

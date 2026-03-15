@@ -1,0 +1,94 @@
+/* Base Settings */
+body {
+    background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    height: 100vh;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.chat-card {
+    border-radius: 20px;
+    overflow: hidden;
+    height: 85vh; /* Fits nicely on screen */
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-window {
+    background-color: #f0eff2;
+    overflow-y: auto;
+    padding: 20px;
+    flex-grow: 1;
+}
+
+/* Scrollbar styling for a neat look */
+.chat-window::-webkit-scrollbar { width: 6px; }
+.chat-window::-webkit-scrollbar-thumb { background: #1672e4; border-radius: 10px; }
+
+/* Message Bubbles */
+.message {
+    max-width: 80%;
+    margin-bottom: 16px;
+    padding: 12px 18px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.bot-msg {
+    background-color: #ffffff;
+    color: #334155;
+    align-self: flex-start;
+    border-radius: 20px 20px 20px 4px;
+    border: 1px solid #e2e8f0;
+}
+
+.user-msg {
+    background-color: #0f32de; /* Bootstrap Primary Blue */
+    color: #ffffff;
+    align-self: flex-end;
+    border-radius: 20px 20px 4px 20px;
+}
+
+/* Smooth pop-in animation */
+@keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.bot-msg {
+    animation: slideInLeft 0.4s ease-out;
+}
+
+.user-msg {
+    animation: slideInRight 0.4s ease-out;
+}
+
+/* Input Focus Glow Removal */
+input:focus {
+    box-shadow: none !important;
+    border: 1px solid #0d6efd !important;
+}
+/* 1. Tell the message bubble to animate smoothly */
+.message {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+/* 2. Define what happens when the mouse hovers over it */
+.message:hover {
+    transform: translateY(-5px) scale(1.02); /* Lifts it up 5px and makes it 2% bigger */
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1) !important; /* Adds a soft shadow underneath */
+    cursor: default; /* Keeps the mouse pointer looking normal */
+    z-index: 10; /* Ensures the popping bubble stays on top of other elements */
+}
+
